@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dinesh Mechanic – Adirampattinam</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Oswald:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+:root {
+  --red:   #c8102e;
+  --red2:  #e8112d;
+  --black: #000000;
+  --b1:    #0d0d0d;
+  --b2:    #111111;
+  --b3:    #1c1c1c;
+  --white: #ffffff;
+  --w1:    #f2f2f2;
+  --muted: #888;
+  --pad:   clamp(18px, 5vw, 60px);
+}
+
+body { background: var(--black); color: var(--w1); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+img  { display: block; width: 100%; object-fit: cover; }
+a    { text-decoration: none; color: inherit; }
+table { border-collapse: collapse; }
+td   { vertical-align: middle; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+/* ═══════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════ */
+.pad  { padding-left: var(--pad); padding-right: var(--pad); }
+.sect { padding-top: clamp(56px, 10vw, 112px); padding-bottom: clamp(56px, 10vw, 112px); }
+.w    { background: var(--white); }
+.b1   { background: var(--b1); }
+.b0   { background: var(--black); }
+
+.label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.67rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 14px;
+}
+.label::before { content:''; width:26px; height:1px; background:var(--red); flex-shrink:0; }
+
+.hdisplay {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: clamp(2.2rem, 8vw, 5.2rem);
+  line-height: 0.92; letter-spacing: 0.01em;
+}
+.hdisplay.on-white { color: var(--black); }
+.hdisplay.on-dark  { color: var(--white); }
+.hdisplay .r  { color: var(--red); }
+.hdisplay .ol { -webkit-text-stroke:2px rgba(255,255,255,0.18); color:transparent; }
+.hdisplay .ol-d { -webkit-text-stroke:2px rgba(0,0,0,0.15); color:transparent; }
+
+/* ═══════════════════════════════════════
+   REVEAL
+═══════════════════════════════════════ */
+.rv { opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.rv.up { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn-r {
+  display: inline-block; background:var(--red); color:var(--white);
+  padding:13px 26px; border-radius:2px;
+  font-family:'Oswald',sans-serif; font-size:0.88rem; font-weight:500;
+  letter-spacing:0.16em; text-transform:uppercase;
+  position:relative; overflow:hidden;
+  transition:transform 0.2s, box-shadow 0.3s;
+  box-shadow:0 0 32px rgba(200,16,46,0.28);
+}
+.btn-r::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,0.16) 50%,transparent 70%);
+  transform:translateX(-100%); transition:transform 0.5s;
+}
+.btn-r:hover::before { transform:translateX(100%); }
+.btn-r:hover { transform:translateY(-2px); box-shadow:0 8px 48px rgba(200,16,46,0.48); }
+
+.btn-g {
+  display:inline-block; color:var(--white); background:transparent;
+  border:1px solid rgba(255,255,255,0.22); padding:13px 26px; border-radius:2px;
+  font-family:'Oswald',sans-serif; font-size:0.88rem; font-weight:500;
+  letter-spacing:0.16em; text-transform:uppercase;
+  transition:border-color 0.3s, color 0.3s;
+}
+.btn-g:hover { border-color:var(--red); color:var(--red); }
+
+.btn-w {
+  display:inline-block; background:var(--white); color:var(--red);
+  padding:13px 26px; border-radius:2px;
+  font-family:'Oswald',sans-serif; font-size:0.88rem; font-weight:600;
+  letter-spacing:0.16em; text-transform:uppercase;
+  transition:transform 0.2s, opacity 0.3s;
+}
+.btn-w:hover { transform:translateY(-2px); opacity:0.9; }
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  background:rgba(0,0,0,0.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--b3);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 var(--pad); height:62px;
+  animation:slideDown 0.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes slideDown { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
+
+.logo {
+  font-family:'Black Han Sans',sans-serif; font-size:1.45rem; letter-spacing:0.05em;
+  color:var(--white); display:flex; align-items:center; gap:7px; flex-shrink:0;
+}
+.logo .r { color:var(--red); }
+
+.nav-links { display:flex; gap:26px; list-style:none; }
+.nav-links a {
+  font-size:0.71rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--muted); transition:color 0.3s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; left:0; bottom:-4px;
+  width:0; height:1px; background:var(--red); transition:width 0.3s;
+}
+.nav-links a:hover { color:var(--white); }
+.nav-links a:hover::after { width:100%; }
+
+.nav-btn {
+  background:var(--red); color:var(--white);
+  padding:8px 18px; border-radius:2px; flex-shrink:0;
+  font-family:'Oswald',sans-serif; font-size:0.8rem; font-weight:500;
+  letter-spacing:0.15em; text-transform:uppercase;
+  transition:background 0.3s, transform 0.2s;
+}
+.nav-btn:hover { background:var(--red2); transform:scale(1.03); }
+
+/* Hamburger */
+.ham {
+  display:none; flex-direction:column; gap:5px;
+  background:none; border:none; cursor:pointer; padding:6px; flex-shrink:0;
+}
+.ham span { width:25px; height:2px; background:var(--white); border-radius:2px; display:block; transition:all 0.33s; }
+.ham.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+.ham.open span:nth-child(2) { opacity:0; }
+.ham.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+/* Mobile drawer */
+.mob-menu {
+  display:none; position:fixed; inset:62px 0 0 0; background:rgba(0,0,0,0.98); z-index:199;
+  flex-direction:column; align-items:center; justify-content:center; gap:28px;
+}
+.mob-menu.open { display:flex; }
+.mob-menu a {
+  font-family:'Black Han Sans',sans-serif; font-size:clamp(2rem,7vw,3.2rem);
+  color:var(--white); letter-spacing:0.03em; transition:color 0.3s;
+}
+.mob-menu a:hover, .mob-menu a:active { color:var(--red); }
+.mob-menu .mob-cta {
+  background:var(--red); padding:14px 36px; border-radius:2px; font-size:1rem;
+  font-family:'Oswald',sans-serif; font-weight:500; letter-spacing:0.16em; text-transform:uppercase;
+}
+
+@media (max-width:840px) {
+  .nav-links, .nav-btn { display:none; }
+  .ham { display:flex; }
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero {
+  min-height:100svh; background:var(--black);
+  display:flex; align-items:center; position:relative; overflow:hidden; padding-top:62px;
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:58px 58px; animation:gridScroll 22s linear infinite;
+}
+@keyframes gridScroll { to{background-position:58px 58px} }
+.hero-glow { position:absolute; inset:0; background:radial-gradient(ellipse 70% 70% at 62% 40%,rgba(200,16,46,0.14) 0%,transparent 70%); }
+.hero-gear {
+  position:absolute; right:clamp(-120px,-15vw,-40px); top:-80px;
+  font-size:clamp(180px,38vw,460px); color:rgba(200,16,46,0.04); line-height:1;
+  animation:rotateCW 42s linear infinite; user-select:none; pointer-events:none;
+}
+@keyframes rotateCW { to{transform:rotate(360deg)} }
+.sparks { position:absolute; inset:0; pointer-events:none; }
+.spark {
+  position:absolute; width:1px;
+  background:linear-gradient(to bottom,transparent,var(--red),transparent);
+  opacity:0; animation:sparkDrop 3.5s ease-in-out infinite;
+}
+.spark:nth-child(1){height:100px;left:14%;top:8%;animation-delay:0s}
+.spark:nth-child(2){height:60px;left:38%;top:4%;animation-delay:1.1s}
+.spark:nth-child(3){height:130px;left:64%;top:14%;animation-delay:0.6s}
+.spark:nth-child(4){height:75px;left:82%;top:7%;animation-delay:1.8s}
+@keyframes sparkDrop {
+  0%{opacity:0;transform:translateY(-18px)} 30%{opacity:0.9} 70%{opacity:0.9} 100%{opacity:0;transform:translateY(50px)}
+}
+
+.hero-inner {
+  position:relative; z-index:10; width:100%; max-width:1200px; margin:0 auto;
+  padding:36px var(--pad);
+  display:flex; align-items:center; justify-content:space-between; gap:32px;
+}
+.hero-text { max-width:600px; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:0.67rem; font-weight:500; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--red); margin-bottom:18px; animation:fadeUp 0.8s 0.3s both;
+}
+.hero-eyebrow::before { content:''; width:26px; height:1px; background:var(--red); }
+.hero-title {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:clamp(3rem,12vw,8.5rem); line-height:0.9; color:var(--white);
+  animation:fadeUp 0.9s 0.45s both;
+}
+.hero-title .r  { color:var(--red); }
+.hero-title .ol { -webkit-text-stroke:2px rgba(255,255,255,0.18); color:transparent; }
+.hero-desc {
+  font-size:clamp(0.9rem,2.5vw,1rem); font-weight:300; color:var(--muted); line-height:1.78;
+  margin-top:18px; max-width:440px; animation:fadeUp 0.9s 0.6s both;
+}
+.hero-btns {
+  display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;
+  animation:fadeUp 0.9s 0.75s both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(34px)} to{opacity:1;transform:translateY(0)} }
+
+.hero-badge {
+  background:rgba(17,17,17,0.88); border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px); border-radius:12px; padding:22px 26px; text-align:center;
+  flex-shrink:0; animation:fadeUp 1s 1s both;
+}
+.badge-num   { font-family:'Black Han Sans',sans-serif; font-size:3rem; color:var(--red); line-height:1; }
+.badge-stars { font-size:1rem; letter-spacing:4px; margin:6px 0 8px; color:var(--red); }
+.badge-label { font-size:0.62rem; color:var(--muted); letter-spacing:0.16em; text-transform:uppercase; }
+
+@media (max-width:560px) { .hero-badge { display:none; } }
+
+/* ═══════════════════════════════════════
+   TICKER
+═══════════════════════════════════════ */
+.ticker-wrap { background:var(--red); padding:12px 0; overflow:hidden; }
+.ticker { display:flex; width:max-content; animation:tickRun 22s linear infinite; }
+.ticker-item {
+  font-family:'Oswald',sans-serif; font-size:0.86rem; font-weight:500; letter-spacing:0.2em;
+  text-transform:uppercase; color:rgba(255,255,255,0.92); white-space:nowrap;
+  padding:0 34px; display:flex; align-items:center; gap:34px;
+}
+.ticker-item::before { content:'⚙'; opacity:0.7; }
+@keyframes tickRun { to{transform:translateX(-50%)} }
+
+/* ═══════════════════════════════════════
+   OFFER BANNER
+═══════════════════════════════════════ */
+#offer { background:var(--b1); padding:clamp(36px,7vw,72px) var(--pad); }
+.offer-card {
+  max-width:1200px; margin:0 auto;
+  background:#0d0000; border:1.5px solid var(--red); border-radius:8px;
+  padding:clamp(24px,5vw,48px) clamp(20px,5vw,48px);
+  display:flex; align-items:center; gap:clamp(20px,4vw,44px);
+  position:relative; overflow:hidden; flex-wrap:wrap;
+  animation:offerGlow 3s ease-in-out infinite;
+}
+@keyframes offerGlow {
+  0%,100%{box-shadow:0 0 56px rgba(200,16,46,0.14)} 50%{box-shadow:0 0 120px rgba(200,16,46,0.36)}
+}
+.offer-strips {
+  position:absolute; top:0; right:0; bottom:0; width:160px;
+  background:repeating-linear-gradient(-45deg,transparent 0 12px,rgba(200,16,46,0.04) 12px 24px);
+  pointer-events:none;
+}
+.offer-badge {
+  width:clamp(80px,15vw,122px); height:clamp(80px,15vw,122px);
+  background:var(--red); border-radius:50%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  box-shadow:0 0 38px rgba(200,16,46,0.6); flex-shrink:0;
+  animation:wobble 4s ease-in-out infinite;
+}
+@keyframes wobble { 0%,100%{transform:rotate(-3deg) scale(1)} 50%{transform:rotate(3deg) scale(1.06)} }
+.offer-pct { font-family:'Black Han Sans',sans-serif; font-size:clamp(1.5rem,5vw,2.6rem); color:var(--white); line-height:1; }
+.offer-off { font-size:clamp(0.52rem,1.5vw,0.68rem); font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.85); }
+
+.offer-body { flex:1; min-width:200px; position:relative; z-index:1; }
+.offer-eye  { font-size:0.63rem; font-weight:500; letter-spacing:0.26em; text-transform:uppercase; color:var(--red); margin-bottom:7px; }
+.offer-title{ font-family:'Black Han Sans',sans-serif; font-size:clamp(1.4rem,5vw,2.8rem); color:var(--white); line-height:0.95; margin-bottom:9px; }
+.offer-title span { color:var(--red); }
+.offer-desc { font-size:clamp(0.8rem,2vw,0.92rem); color:var(--muted); line-height:1.6; }
+
+.offer-action { position:relative; z-index:1; flex-shrink:0; }
+.offer-valid  { font-size:0.6rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-top:8px; text-align:center; }
+.offer-valid strong { color:var(--red); }
+
+/* ═══════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════ */
+#services { background:var(--white); }
+.svc-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:3px; margin-top:44px;
+}
+.svc-card {
+  background:var(--black); padding:clamp(24px,4vw,38px);
+  position:relative; overflow:hidden;
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.svc-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--red);
+  transform:scaleX(0); transform-origin:left; transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.svc-card:hover { transform:translateY(-4px); }
+.svc-card:hover::after { transform:scaleX(1); }
+.svc-n    { position:absolute; top:18px; right:18px; font-family:'Black Han Sans',sans-serif; font-size:3.2rem; color:rgba(255,255,255,0.04); line-height:1; }
+.svc-ico  { font-size:2rem; margin-bottom:14px; }
+.svc-name { font-family:'Oswald',sans-serif; font-size:1.2rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--white); margin-bottom:9px; }
+.svc-desc { font-size:0.86rem; color:var(--muted); line-height:1.65; }
+
+/* ═══════════════════════════════════════
+   STATS
+═══════════════════════════════════════ */
+#stats { background:var(--red); padding:clamp(44px,8vw,76px) var(--pad); }
+.stats-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(22px,5vw,44px);
+  max-width:1200px; margin:0 auto;
+}
+@media(min-width:600px){ .stats-grid { grid-template-columns:repeat(4,1fr); } }
+.stat-item { text-align:center; }
+.stat-num  { font-family:'Black Han Sans',sans-serif; font-size:clamp(2.6rem,8vw,4.6rem); color:var(--white); line-height:1; display:block; }
+.stat-lbl  { font-size:0.7rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.75); margin-top:6px; }
+
+/* ═══════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════ */
+#gallery { background:var(--b1); }
+.gal-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:44px;
+}
+.gal-grid .g0 { grid-column:1/-1; height:clamp(180px,40vw,320px); }
+.gal-grid .g1,.gal-grid .g2,.gal-grid .g3,.gal-grid .g4 { height:clamp(140px,28vw,220px); }
+
+@media(min-width:760px){
+  .gal-grid {
+    grid-template-columns:2fr 1fr 1fr; grid-template-rows:260px 260px;
+  }
+  .gal-grid .g0 { grid-column:1; grid-row:1/3; height:100%; }
+  .gal-grid .g1,.gal-grid .g2,.gal-grid .g3,.gal-grid .g4 { height:100%; }
+}
+
+.g-item { position:relative; overflow:hidden; border-radius:4px; background:var(--b2); }
+.g-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s cubic-bezier(0.16,1,0.3,1),filter 0.4s; filter:brightness(0.82) saturate(0.9); }
+.g-item:hover img { transform:scale(1.08); filter:brightness(1) saturate(1.1); }
+.g-ov { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,transparent 55%); display:flex; align-items:flex-end; padding:14px; opacity:0; transition:opacity 0.4s; }
+.g-item:hover .g-ov { opacity:1; }
+.g-tag { position:absolute; top:10px; left:10px; background:var(--red); color:var(--white); font-size:0.58rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; padding:3px 7px; border-radius:2px; }
+.g-lbl { font-family:'Oswald',sans-serif; font-size:0.88rem; font-weight:500; text-transform:uppercase; letter-spacing:0.07em; color:var(--white); }
+
+/* ═══════════════════════════════════════
+   ENGINE
+═══════════════════════════════════════ */
+#engine { background:var(--white); }
+.eng-strip {
+  display:inline-flex; align-items:center; gap:9px;
+  background:rgba(200,16,46,0.09); border:1px solid rgba(200,16,46,0.32);
+  padding:7px 16px; border-radius:4px; margin:18px 0 38px;
+  font-size:clamp(0.7rem,2vw,0.8rem); font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--red);
+}
+.eng-layout {
+  display:grid; grid-template-columns:1fr; gap:28px;
+}
+@media(min-width:820px){ .eng-layout { grid-template-columns:1fr 1fr; gap:52px; } }
+.eng-vis { position:relative; }
+.eng-main { width:100%; height:clamp(190px,38vw,320px); object-fit:cover; border-radius:4px; }
+.eng-row  { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:5px; }
+.eng-row img { height:clamp(95px,18vw,150px); border-radius:4px; transition:transform 0.3s,filter 0.3s; filter:brightness(0.82); }
+.eng-row img:hover { transform:scale(1.03); filter:brightness(1); }
+.eng-pill {
+  position:absolute; top:12px; right:12px; background:var(--red); color:var(--white);
+  font-family:'Black Han Sans',sans-serif; font-size:1.1rem; padding:6px 13px; border-radius:4px;
+  box-shadow:0 4px 18px rgba(200,16,46,0.5); animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+.eng-list { display:flex; flex-direction:column; gap:10px; }
+.eng-item {
+  display:flex; align-items:flex-start; gap:14px; background:var(--black);
+  padding:16px 18px; border-radius:4px; border-left:3px solid transparent;
+  transition:border-color 0.3s, transform 0.3s;
+}
+.eng-item:hover { border-left-color:var(--red); transform:translateX(5px); }
+.eng-ico  { font-size:1.5rem; flex-shrink:0; }
+.eng-name { font-family:'Oswald',sans-serif; font-size:0.96rem; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:var(--white); margin-bottom:3px; }
+.eng-desc { font-size:0.8rem; color:var(--muted); line-height:1.5; }
+.eng-badge{ margin-left:auto; flex-shrink:0; text-align:right; }
+.eng-badge strong { font-family:'Black Han Sans',sans-serif; font-size:1.05rem; color:var(--red); display:block; }
+.eng-badge span { background:var(--red); color:var(--white); font-size:0.55rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:2px 6px; border-radius:2px; display:block; }
+
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+#about { background:var(--w1); }
+.abt-layout { display:grid; grid-template-columns:1fr; gap:36px; margin-top:44px; }
+@media(min-width:820px){ .abt-layout { grid-template-columns:1fr 1fr; gap:68px; align-items:center; } }
+.abt-vis { position:relative; }
+.abt-box { background:var(--b2); border-radius:4px; overflow:hidden; min-height:260px; display:flex; align-items:center; justify-content:center; }
+.abt-box span { font-size:5.5rem; opacity:0.1; }
+.abt-tag { position:absolute; bottom:-16px; right:0; background:var(--red); padding:16px 20px; border-radius:4px; text-align:center; }
+.abt-tag-num { font-family:'Black Han Sans',sans-serif; font-size:1.9rem; color:var(--white); line-height:1; }
+.abt-tag-txt { font-size:0.6rem; color:rgba(255,255,255,0.85); letter-spacing:0.12em; text-transform:uppercase; }
+.abt-text p { font-size:0.93rem; color:#555; line-height:1.78; margin-bottom:14px; }
+.abt-pts { display:flex; flex-direction:column; gap:11px; margin-top:22px; }
+.abt-pt { display:flex; align-items:center; gap:13px; font-size:0.9rem; font-weight:500; color:var(--black); }
+.abt-pt::before { content:''; width:7px; height:7px; background:var(--red); border-radius:50%; flex-shrink:0; }
+
+/* ═══════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════ */
+#process { background:var(--black); }
+.steps-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,44px) clamp(18px,4vw,36px); margin-top:44px; }
+@media(min-width:820px){ .steps-grid { grid-template-columns:repeat(4,1fr); } }
+.step { text-align:center; }
+.step-num {
+  width:68px; height:68px; margin:0 auto 16px;
+  background:var(--black); border:2px solid var(--red); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Black Han Sans',sans-serif; font-size:1.6rem; color:var(--red);
+  transition:background 0.3s, transform 0.3s;
+}
+.step:hover .step-num { background:var(--red); color:var(--white); transform:scale(1.1); }
+.step-title { font-family:'Oswald',sans-serif; font-size:1rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--white); margin-bottom:8px; }
+.step-desc  { font-size:0.83rem; color:var(--muted); line-height:1.62; }
+
+/* ═══════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════ */
+#reviews { background:var(--white); }
+.rev-grid { display:grid; grid-template-columns:1fr; gap:14px; margin-top:44px; }
+@media(min-width:600px){ .rev-grid { grid-template-columns:1fr 1fr; } }
+@media(min-width:980px){ .rev-grid { grid-template-columns:repeat(3,1fr); } }
+.rev-card { background:var(--black); padding:clamp(22px,4vw,34px); border-radius:4px; border:1px solid #1a1a1a; transition:transform 0.3s,border-color 0.3s; }
+.rev-card:hover { transform:translateY(-5px); border-color:var(--red); }
+.rev-q    { font-size:3rem; color:var(--red); font-family:'Black Han Sans',sans-serif; line-height:0.5; margin-bottom:13px; opacity:0.42; }
+.rev-txt  { font-size:0.88rem; color:#bbb; line-height:1.75; margin-bottom:18px; font-style:italic; }
+.rev-stars{ color:var(--red); font-size:0.82rem; letter-spacing:3px; margin-bottom:11px; }
+.reviewer { font-size:0.68rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); }
+
+/* ═══════════════════════════════════════
+   HOURS & CONTACT
+═══════════════════════════════════════ */
+#hours { background:var(--black); }
+.hrs-layout { display:grid; grid-template-columns:1fr; gap:44px; }
+@media(min-width:820px){ .hrs-layout { grid-template-columns:1fr 1fr; gap:68px; } }
+.hrs-head { font-family:'Black Han Sans',sans-serif; font-size:clamp(1.8rem,5vw,3.2rem); color:var(--white); margin-bottom:26px; }
+.hrs-table { width:100%; }
+.h-row { display:flex; justify-content:space-between; align-items:center; padding:12px 10px; border-bottom:1px solid var(--b3); transition:padding-left 0.3s; }
+.h-row:hover { padding-left:14px; }
+.h-day  { font-family:'Oswald',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:#ccc; }
+.h-time { font-size:0.8rem; color:var(--muted); }
+.h-time.closed { color:var(--red); font-weight:600; }
+.h-row.today { background:rgba(200,16,46,0.08); border-radius:4px; }
+.h-row.today .h-day { color:var(--red); }
+
+.c-list { display:flex; flex-direction:column; gap:18px; }
+.c-item { display:flex; gap:14px; align-items:flex-start; }
+.c-icon { width:40px; height:40px; background:var(--red); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+.c-lbl  { font-size:0.63rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+.c-val  { font-size:0.92rem; color:#ccc; transition:color 0.3s; }
+a.c-val:hover { color:var(--red); }
+
+/* ═══════════════════════════════════════
+   CTA
+═══════════════════════════════════════ */
+#cta {
+  background:var(--red); padding:clamp(56px,10vw,108px) var(--pad);
+  text-align:center; position:relative; overflow:hidden;
+}
+#cta::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(0,0,0,0.22) 0%,transparent 70%);
+  animation:breathe 4s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+.cta-title {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:clamp(2.2rem,10vw,6.5rem); color:var(--white); line-height:0.92; margin-bottom:18px;
+  position:relative; z-index:1;
+}
+.cta-sub { font-size:clamp(0.88rem,2.5vw,1.05rem); color:rgba(255,255,255,0.8); margin-bottom:32px; position:relative; z-index:1; font-weight:300; }
+.cta-phone {
+  font-family:'Black Han Sans',sans-serif; font-size:clamp(1.5rem,6vw,2.6rem); color:var(--white);
+  display:block; margin-bottom:22px; position:relative; z-index:1;
+  transition:letter-spacing 0.3s, opacity 0.3s;
+}
+.cta-phone:hover { letter-spacing:0.05em; opacity:0.88; }
+.cta-row { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+.btn-dark2 {
+  display:inline-block; background:rgba(0,0,0,0.28); color:var(--white);
+  border:1px solid rgba(255,255,255,0.38); padding:13px 26px; border-radius:2px;
+  font-family:'Oswald',sans-serif; font-size:0.88rem; font-weight:500;
+  letter-spacing:0.16em; text-transform:uppercase;
+  transition:background 0.3s, border-color 0.3s;
+}
+.btn-dark2:hover { background:rgba(0,0,0,0.46); border-color:rgba(255,255,255,0.66); }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background:var(--black); padding:26px var(--pad);
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;
+  border-top:1px solid var(--b3);
+}
+footer .logo { font-size:1.18rem; }
+footer p { font-size:0.72rem; color:var(--muted); text-align:right; }
+@media(max-width:500px){ footer { flex-direction:column; align-items:center; } footer p { text-align:center; } }
+
+/* ═══════════════════════════════════════
+   TINY PHONE EXTRAS
+═══════════════════════════════════════ */
+@media(max-width:460px){
+  .offer-card { flex-direction:column; align-items:flex-start; }
+  .eng-badge  { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ MOBILE DRAWER ══ -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#gallery"  onclick="closeMob()">Gallery</a>
+  <a href="#engine"   onclick="closeMob()">Engine</a>
+  <a href="#reviews"  onclick="closeMob()">Reviews</a>
+  <a href="#hours"    onclick="closeMob()">Hours</a>
+  <a href="tel:+919715911327" class="mob-cta">📞 Call Now</a>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="logo">⚙ DINESH <span class="r">MECH</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#engine">Engine</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#hours">Hours</a></li>
+  </ul>
+  <a href="tel:+919715911327" class="nav-btn">📞 Call Now</a>
+  <button class="ham" id="ham" onclick="toggleMob()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-gear">⚙</div>
+  <div class="sparks">
+    <div class="spark"></div><div class="spark"></div>
+    <div class="spark"></div><div class="spark"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Adirampattinam · Tamil Nadu</div>
+      <h1 class="hero-title">EXPERT<br><span class="r">BIKE</span><br><span class="ol">REPAIR</span></h1>
+      <p class="hero-desc">Your trusted two-wheeler specialist. Fast diagnostics, honest pricing, and quality repairs — done right the first time.</p>
+      <div class="hero-btns">
+        <a href="tel:+919715911327" class="btn-r">📞 Book a Repair</a>
+        <a href="#services" class="btn-g">Our Services →</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-num">5.0</div>
+      <div class="badge-stars">★★★★★</div>
+      <div class="badge-label">Google Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <div class="ticker-item">Engine Repair</div><div class="ticker-item">Brake Service</div>
+    <div class="ticker-item">Oil Change</div><div class="ticker-item">Tyre Fitting</div>
+    <div class="ticker-item">Electrical Fix</div><div class="ticker-item">Full Servicing</div>
+    <div class="ticker-item">Chain & Sprocket</div><div class="ticker-item">Battery Replacement</div>
+    <div class="ticker-item">Engine Repair</div><div class="ticker-item">Brake Service</div>
+    <div class="ticker-item">Oil Change</div><div class="ticker-item">Tyre Fitting</div>
+    <div class="ticker-item">Electrical Fix</div><div class="ticker-item">Full Servicing</div>
+    <div class="ticker-item">Chain & Sprocket</div><div class="ticker-item">Battery Replacement</div>
+  </div>
+</div>
+
+<!-- ══ OFFER ══ -->
+<section id="offer">
+  <div class="offer-card rv">
+    <div class="offer-badge"><div class="offer-pct">10%</div><div class="offer-off">OFF</div></div>
+    <div class="offer-body">
+      <div class="offer-eye">🔥 Limited Time Offer</div>
+      <div class="offer-title">ENGINE SERVICE<br><span>SPECIAL DEAL</span></div>
+      <p class="offer-desc">Get 10% off complete engine servicing — oil flush, gasket check, valve clearance, piston inspection & full clean-up. Walk in any Mon–Sat.</p>
+    </div>
+    <div class="offer-action">
+      <a href="tel:+919715911327" class="btn-r">Claim Offer 📞</a>
+      <div class="offer-valid">Valid · <strong>Walk-in Only</strong> · Mon–Sat</div>
+    </div>
+    <div class="offer-strips"></div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" class="sect pad w">
+  <div class="label rv">Our Services</div>
+  <h2 class="hdisplay on-white rv d1">WHAT WE<br>FIX FOR YOU</h2>
+  <div class="svc-grid">
+    <div class="svc-card rv">   <div class="svc-n">01</div><div class="svc-ico">🔧</div><div class="svc-name">Engine Overhaul</div><p class="svc-desc">Top-end, bottom-end & full engine rebuilds with precision diagnostics.</p></div>
+    <div class="svc-card rv d1"><div class="svc-n">02</div><div class="svc-ico">🛞</div><div class="svc-name">Brake & Tyre</div><p class="svc-desc">Pad replacements, disc resurfacing & tyre fitment for all two-wheelers.</p></div>
+    <div class="svc-card rv d2"><div class="svc-n">03</div><div class="svc-ico">⚡</div><div class="svc-name">Electrical Systems</div><p class="svc-desc">Wiring, lights, indicators, battery & starter motor repairs.</p></div>
+    <div class="svc-card rv d3"><div class="svc-n">04</div><div class="svc-ico">🛢️</div><div class="svc-name">Oil & Fluid Service</div><p class="svc-desc">Engine oil, coolant flushes & brake fluid top-ups.</p></div>
+    <div class="svc-card rv d1"><div class="svc-n">05</div><div class="svc-ico">⛓️</div><div class="svc-name">Chain & Sprocket</div><p class="svc-desc">Chain tensioning, lubrication & full sprocket kit replacement.</p></div>
+    <div class="svc-card rv d2"><div class="svc-n">06</div><div class="svc-ico">🔩</div><div class="svc-name">Full Bike Service</div><p class="svc-desc">Comprehensive periodic service — inspect, clean, adjust & replace.</p></div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item rv">   <span class="stat-num" data-target="1000">0</span><span class="stat-lbl">Bikes Repaired</span></div>
+    <div class="stat-item rv d1"><span class="stat-num">5.0</span><span class="stat-lbl">Google Rating</span></div>
+    <div class="stat-item rv d2"><span class="stat-num" data-target="10">0</span><span class="stat-lbl">Years Experience</span></div>
+    <div class="stat-item rv d3"><span class="stat-num" data-target="100">0</span><span class="stat-lbl">% Satisfaction</span></div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery" class="sect pad b1">
+  <div class="label rv">Our Workshop</div>
+  <h2 class="hdisplay on-dark rv d1">BIKES WE <span class="r">WORK ON</span></h2>
+  <div class="gal-grid">
+    <div class="g-item g0 rv">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Royal_Enfield_Classic_350_%28Signals%29_-_Right_Side_%282018-08-13%29.jpg/1200px-Royal_Enfield_Classic_350_%28Signals%29_-_Right_Side_%282018-08-13%29.jpg" alt="Royal Enfield" loading="lazy"/>
+      <div class="g-tag">Royal Enfield</div><div class="g-ov"><span class="g-lbl">Classic 350 · Full Service</span></div>
+    </div>
+    <div class="g-item g1 rv d1">
+      <img src="https://imgd.aeplcdn.com/1200x900/n/cw/ec/44281/pulsar-150-right-side-view.jpeg?isig=0" alt="Pulsar 150" loading="lazy"/>
+      <div class="g-tag">Bajaj</div><div class="g-ov"><span class="g-lbl">Pulsar 150 · Engine Service</span></div>
+    </div>
+    <div class="g-item g2 rv d2">
+      <img src="https://imgd.aeplcdn.com/1200x900/n/cw/ec/41197/pulsar-125-right-side-view.jpeg?isig=0" alt="Pulsar 125" loading="lazy"/>
+      <div class="g-tag">Bajaj</div><div class="g-ov"><span class="g-lbl">Pulsar 125 · Brake Service</span></div>
+    </div>
+    <div class="g-item g3 rv d1">
+      <img src="https://imgd.aeplcdn.com/1200x900/n/cw/ec/51488/pulsar-ns125-right-side-view.jpeg?isig=0" alt="NS 125" loading="lazy"/>
+      <div class="g-ov"><span class="g-lbl">NS 125 · Electrical Repair</span></div>
+    </div>
+    <div class="g-item g4 rv d2">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Royal_Enfield_Classic_350_%28Signals%29_-_Right_Side_%282018-08-13%29.jpg/800px-Royal_Enfield_Classic_350_%28Signals%29_-_Right_Side_%282018-08-13%29.jpg" alt="All Brands" loading="lazy"/>
+      <div class="g-tag">All Brands</div><div class="g-ov"><span class="g-lbl">All Two-Wheelers Welcome</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ENGINE ══ -->
+<section id="engine" class="sect pad w">
+  <div class="label rv">Engine Specialists</div>
+  <h2 class="hdisplay on-white rv d1">ENGINE <span class="r">REPAIR &amp; SERVICE</span></h2>
+  <div class="eng-strip rv d2">🏷️ Special Offer: 10% OFF All Engine Services — Walk In Today!</div>
+  <div class="eng-layout">
+    <div class="eng-vis rv">
+      <img class="eng-main" src="https://5.imimg.com/data5/SELLER/Default/2021/12/KJ/HQ/UY/7645985/bike-engine-repair-service-500x500.jpg" onerror="this.style.background='#111'" alt="Engine Service" loading="lazy"/>
+      <div class="eng-pill">10% OFF ⚡</div>
+      <div class="eng-row">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2022/3/OA/ZB/LH/32775882/hero-bike-engine-repair-services-500x500.jpg" onerror="this.style.background='#111'" alt="Engine Repair" loading="lazy"/>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Royal_Enfield_Classic_350_%28Signals%29_-_Right_Side_%282018-08-13%29.jpg/800px-Royal_Enfield_Classic_350_%28Signals%29_-_Right_Side_%282018-08-13%29.jpg" alt="Bike" loading="lazy"/>
+      </div>
+    </div>
+    <div class="eng-list rv d2">
+      <div class="eng-item"><span class="eng-ico">🔩</span><div><div class="eng-name">Top-End Overhaul</div><p class="eng-desc">Valve grinding, head gasket, piston rings & cylinder boring.</p></div><div class="eng-badge"><strong>-10%</strong><span>OFFER</span></div></div>
+      <div class="eng-item"><span class="eng-ico">🛢️</span><div><div class="eng-name">Oil Flush & Change</div><p class="eng-desc">Full drain, flush & premium oil refill to extend engine life.</p></div><div class="eng-badge"><strong>-10%</strong><span>OFFER</span></div></div>
+      <div class="eng-item"><span class="eng-ico">⚙️</span><div><div class="eng-name">Carburetor Tune</div><p class="eng-desc">Jet cleaning, float adjustment & air-fuel optimisation.</p></div><div class="eng-badge"><strong>-10%</strong><span>OFFER</span></div></div>
+      <div class="eng-item"><span class="eng-ico">🌡️</span><div><div class="eng-name">Cooling System</div><p class="eng-desc">Coolant flush, radiator check & thermostat inspection.</p></div><div class="eng-badge"><strong>-10%</strong><span>OFFER</span></div></div>
+      <div class="eng-item"><span class="eng-ico">🔧</span><div><div class="eng-name">Bottom-End Rebuild</div><p class="eng-desc">Crankshaft, bearings, seals & clutch plates serviced.</p></div><div class="eng-badge"><strong>-10%</strong><span>OFFER</span></div></div>
+      <a href="tel:+919715911327" class="btn-r" style="text-align:center;margin-top:6px;display:block;">🔥 Book Engine Service — 10% OFF</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="sect pad" style="background:var(--w1)">
+  <div class="label rv">About Us</div>
+  <div class="abt-layout">
+    <div class="abt-vis rv">
+      <div class="abt-box"><span>🔧</span></div>
+      <div class="abt-tag"><div class="abt-tag-num">10+</div><div class="abt-tag-txt">Years of Trust</div></div>
+    </div>
+    <div class="rv d2" style="padding-top:20px">
+      <h2 class="hdisplay on-white" style="margin-bottom:18px;">THE MECHANIC<br><span class="r">YOU CAN TRUST</span></h2>
+      <p class="abt-text" style="font-size:.93rem;color:#555;line-height:1.78;margin-bottom:14px;">Dinesh Mechanic has been the go-to workshop in Adirampattinam for two-wheeler repairs. Owner Mr. Dinesh personally oversees every job to ensure quality work at an honest price.</p>
+      <p class="abt-text" style="font-size:.93rem;color:#555;line-height:1.78;margin-bottom:14px;">No hidden charges, no unnecessary parts — just skilled hands and genuine care for your vehicle.</p>
+      <div class="abt-pts">
+        <div class="abt-pt">Fast turnaround — most repairs same day</div>
+        <div class="abt-pt">Cost-effective pricing, no surprises</div>
+        <div class="abt-pt">Friendly & approachable team</div>
+        <div class="abt-pt">All major two-wheeler brands serviced</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section id="process" class="sect pad b0">
+  <div class="label rv">How It Works</div>
+  <h2 class="hdisplay on-dark rv d1">SIMPLE. <span class="r">FAST.</span> DONE.</h2>
+  <div class="steps-grid">
+    <div class="step rv">   <div class="step-num">01</div><div class="step-title">Bring Your Bike</div><p class="step-desc">Ride or push in. Walk-ins always welcome, no appointment needed.</p></div>
+    <div class="step rv d1"><div class="step-num">02</div><div class="step-title">Free Diagnosis</div><p class="step-desc">We inspect and explain exactly what needs to be fixed — transparently.</p></div>
+    <div class="step rv d2"><div class="step-num">03</div><div class="step-title">Quick Repair</div><p class="step-desc">Skilled mechanics work fast using quality parts at honest prices.</p></div>
+    <div class="step rv d3"><div class="step-num">04</div><div class="step-title">Ride Away</div><p class="step-desc">Collect your bike fully repaired and road-ready. Simple as that.</p></div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section id="reviews" class="sect pad w">
+  <div class="label rv">Customer Reviews</div>
+  <h2 class="hdisplay on-white rv d1">WHAT PEOPLE<br>ARE SAYING</h2>
+  <div class="rev-grid">
+    <div class="rev-card rv">
+      <div class="rev-q">"</div>
+      <p class="rev-txt">I went to this shop and the workers were so friendly and cost effective. Owner Mr. Dinesh was very approachable and repaired my bike within a lesser time. Value for money service.</p>
+      <div class="rev-stars">★★★★★</div><div class="reviewer">Verified Customer</div>
+    </div>
+    <div class="rev-card rv d1">
+      <div class="rev-q">"</div>
+      <p class="rev-txt">Nice work. Hard worker. My bike runs perfectly now. Highly recommend Dinesh Mechanic to everyone in Adirampattinam. Excellent and friendly service!</p>
+      <div class="rev-stars">★★★★★</div><div class="reviewer">Local Resident</div>
+    </div>
+    <div class="rev-card rv d2">
+      <div class="rev-q">"</div>
+      <p class="rev-txt">Super experience! Quick service, fair price, and my bike was ready within hours. Best mechanic shop in the area. Will definitely come back again.</p>
+      <div class="rev-stars">★★★★★</div><div class="reviewer">Regular Customer</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOURS ══ -->
+<section id="hours" class="sect pad b0">
+  <div class="hrs-layout">
+    <div class="rv">
+      <div class="label">Working Hours</div>
+      <div class="hrs-head">WE'RE OPEN</div>
+      <table class="hrs-table">
+        <tbody>
+          <tr class="h-row"><td class="h-day">Monday</td>   <td class="h-time">9:15 AM – 8:00 PM</td></tr>
+          <tr class="h-row"><td class="h-day">Tuesday</td>  <td class="h-time">9:15 AM – 8:00 PM</td></tr>
+          <tr class="h-row"><td class="h-day">Wednesday</td><td class="h-time">9:15 AM – 8:00 PM</td></tr>
+          <tr class="h-row"><td class="h-day">Thursday</td> <td class="h-time">9:15 AM – 8:00 PM</td></tr>
+          <tr class="h-row"><td class="h-day">Friday</td>   <td class="h-time">9:15 AM – 8:00 PM</td></tr>
+          <tr class="h-row"><td class="h-day">Saturday</td> <td class="h-time">9:15 AM – 7:00 PM</td></tr>
+          <tr class="h-row"><td class="h-day">Sunday</td>   <td class="h-time closed">Closed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rv d2">
+      <div class="label">Get In Touch</div>
+      <div class="hrs-head">CONTACT US</div>
+      <div class="c-list">
+        <div class="c-item"><div class="c-icon">📞</div><div><div class="c-lbl">Phone</div><a href="tel:+919715911327" class="c-val">+91 97159 11327</a></div></div>
+        <div class="c-item"><div class="c-icon">📍</div><div><div class="c-lbl">Location</div><a href="https://maps.app.goo.gl/dLop6NnRG2TP66DWA" target="_blank" class="c-val">Adirampattinam, Tamil Nadu 614701</a></div></div>
+        <div class="c-item"><div class="c-icon">⚙</div><div><div class="c-lbl">Specialty</div><div class="c-val">Two-Wheeler Repair & Servicing</div></div></div>
+        <div class="c-item"><div class="c-icon">⏰</div><div><div class="c-lbl">Walk-ins</div><div class="c-val">Always Welcome · No Appointment Needed</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section id="cta">
+  <h2 class="cta-title rv">YOUR BIKE<br>DESERVES THE BEST</h2>
+  <p class="cta-sub rv d1">Call us now or walk in any day Mon – Sat. No appointment needed.</p>
+  <a href="tel:+919715911327" class="cta-phone rv d2">📞 +91 97159 11327</a>
+  <div class="cta-row rv d3">
+    <a href="tel:+919715911327" class="btn-w">Call &amp; Book Now</a>
+    <a href="https://maps.app.goo.gl/dLop6NnRG2TP66DWA" target="_blank" class="btn-dark2">Get Directions →</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="#" class="logo">⚙ DINESH <span class="r">MECH</span></a>
+  <p>© 2026 Dinesh Mechanic, Adirampattinam, Tamil Nadu.<br>All rights reserved.</p>
+</footer>
+
+<script>
+/* ── HAMBURGER ── */
+function toggleMob(){
+  const m=document.getElementById('mobMenu'), h=document.getElementById('ham');
+  m.classList.toggle('open'); h.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+function closeMob(){
+  document.getElementById('mobMenu').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── SCROLL REVEAL ── */
+const rv=document.querySelectorAll('.rv');
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up');ro.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -24px 0px'});
+rv.forEach(el=>ro.observe(el));
+
+/* ── COUNT UP ── */
+function countUp(el,target,sfx){
+  let s=null,dur=1800;
+  const step=ts=>{
+    if(!s)s=ts;
+    const p=Math.min((ts-s)/dur,1),ease=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(ease*target)+sfx;
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const co=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){
+    const t=parseInt(e.target.dataset.target);
+    if(!isNaN(t)){countUp(e.target,t,t>=1000?'+':t===100?'%':'+');co.unobserve(e.target)}
+  }
+})},{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>co.observe(el));
+
+/* ── TODAY HIGHLIGHT ── */
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const today=days[new Date().getDay()];
+document.querySelectorAll('.h-day').forEach(el=>{
+  if(el.textContent.trim()===today)el.closest('.h-row').classList.add('today');
+});
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
